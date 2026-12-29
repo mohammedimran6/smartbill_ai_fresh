@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SMARTBILL AI | Billing Intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">S</div><span>SMARTBILL<span class="brand-ai"> AI</span></span></div>
+    <div class="nav-label">WORKSPACE</div>
+    <a class="nav active" href="#"><span>▦</span> Overview</a>
+    <a class="nav" href="#cases"><span>⌕</span> Anomaly cases</a>
+    <div class="side-bottom"><div class="status-dot"></div><div><b>System operational</b><small>Demo environment</small></div></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><div class="eyebrow">UTILITY INTELLIGENCE PLATFORM</div><h1>Billing overview</h1></div>
+      <div class="top-right"><span class="live"><i></i> LIVE DEMO</span><div class="avatar">SA</div></div>
+    </header>
+
+    <section class="welcome">
+      <div><div class="eyebrow light">MONITORING CENTER</div><h2>Good decisions start with<br>better readings.</h2><p>Detect unusual meter activity, prioritize risk, and verify cases in one place.</p></div>
+      <div class="welcome-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="pulse">✦</div><div class="art-tag">AI RISK ENGINE <b>● ACTIVE</b></div></div>
+    </section>
+
+    <section class="section-head"><div><div class="eyebrow">AT A GLANCE</div><h2>Performance snapshot</h2></div><button class="refresh" id="refresh">↻ Refresh data</button></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-top"><span>Total meters</span><span class="metric-icon blue">▤</span></div><strong id="total">—</strong><small>Readings analyzed</small></article>
+      <article class="metric"><div class="metric-top"><span>High risk</span><span class="metric-icon red">⚠</span></div><strong id="high">—</strong><small>Needs attention</small></article>
+      <article class="metric"><div class="metric-top"><span>Medium risk</span><span class="metric-icon amber">◒</span></div><strong id="medium">—</strong><small>Review recommended</small></article>
+      <article class="metric"><div class="metric-top"><span>Low risk</span><span class="metric-icon green">✓</span></div><strong id="low">—</strong><small>Within expected range</small></article>
+    </section>
+
+    <section class="section-head case-heading" id="cases"><div><div class="eyebrow">VALIDATE · DETECT · PRIORITIZE</div><h2>Meter anomaly cases</h2><p class="sub">Rule-based screening of sample meter readings.</p></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="Search meter or customer"></div></section>
+    <section class="table-card">
+      <div class="table-scroll"><table><thead><tr><th>METER / CUSTOMER</th><th>AREA</th><th>USAGE</th><th>RISK SCORE</th><th>STATUS</th><th>REASON</th><th></th></tr></thead><tbody id="caseRows"><tr><td colspan="7">Loading readings…</td></tr></tbody></table></div>
+      <div class="table-foot"><span id="count">Loading cases</span><span>Sample dataset · Rule-based prototype</span></div>
+    </section>
+    <footer>SMARTBILL AI <span>Built for smarter utility billing · Prototype v1.0</span></footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
