@@ -1,80 +1,56 @@
-const $ = (id) => document.getElementById(id);
-let allCases = [];
-
 async function loadDashboard() {
-  $("refresh").textContent = "↻ Loading…";
-  try {
-    const [summaryRes, casesRes] = await Promise.all([
-      fetch("/api/dashboard"), fetch("/api/cases")
-    ]);
-    if (!summaryRes.ok || !casesRes.ok) throw new Error("API request failed");
-    const summary = await summaryRes.json();
-    allCases = await casesRes.json();
-    $("total").textContent = summary.total_meters;
-    $("high").textContent = summary.high_risk;
-    $("medium").textContent = summary.medium_risk;
-    $("low").textContent = summary.low_risk;
-    renderCases(allCases);
-  } catch (err) {
-    $("caseRows").innerHTML = `<tr><td colspan="7">Could not load data. Refresh the page or check the server.</td></tr>`;
-    toast("Could not connect to the server");
-  } finally {
-    $("refresh").textContent = "↻ Refresh data";
-  }
+    try {
+        const response = await fetch("/api/dashboard");
+        const data = await response.json();
+
+        document.getElementById("total").textContent = data.total_meters;
+        document.getElementById("high").textContent = data.high_risk;
+        document.getElementById("medium").textContent = data.medium_risk;
+        document.getElementById("low").textContent = data.low_risk;
+
+        loadCases();
+    } catch (error) {
+        console.error("Dashboard error:", error);
+        document.getElementById("case-list").textContent =
+            "Unable to connect to backend.";
+    }
 }
 
-function renderCases(rows) {
-  $("count").textContent = `Showing ${rows.length} of ${allCases.length} cases`;
-  if (!rows.length) {
-    $("caseRows").innerHTML = `<tr><td colspan="7">No matching meters found.</td></tr>`;
-    return;
-  }
-  $("caseRows").innerHTML = rows.map(c => `
-    <tr>
-      <td>${escapeHtml(c.meter_id)}<small>${escapeHtml(c.customer)}</small></td>
-      <td>${escapeHtml(c.area)}</td>
-      <td>${Number(c.usage).toLocaleString()} units</td>
-      <td class="risk">${c.risk}/100</td>
-      <td><span class="pill ${c.status.toLowerCase()}">${c.status}</span></td>
-      <td class="reason">${escapeHtml(c.reason)}</td>
-      <td><button class="verify" data-meter="${escapeHtml(c.meter_id)}">Verify</button></td>
-    </tr>`).join("");
-  document.querySelectorAll(".verify").forEach(btn => btn.addEventListener("click", () => verifyCase(btn.dataset.meter)));
+async function loadCases() {
+    try {
+        const response = await fetch("/api/cases");
+        const cases = await response.json();
+
+        const container = document.getElementById("case-list");
+        container.innerHTML = "";
+
+        cases.forEach(item => {
+            const card = document.createElement("div");
+            card.style.cssText =
+                "padding:15px;border-bottom:1px solid #eee;";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                item.meter_id + " — " + item.customer;
+
+            const details = document.createElement("p");
+            details.textContent =
+                "Area: " + item.area +
+                " | Usage: " + item.usage +
+                " | Risk: " + item.risk + "/100";
+
+            const status = document.createElement("p");
+            status.textContent =
+                "Status: " + item.status +
+                " | " + item.reason;
+
+            card.append(heading, details, status);
+            container.appendChild(card);
+        });
+    } catch (error) {
+        document.getElementById("case-list").textContent =
+            "Unable to load meter cases.";
+    }
 }
 
-async function verifyCase(meterId) {
-  const choice = prompt(`Verification for ${meterId}\nType: confirmed, false_alarm, or needs_review`, "needs_review");
-  if (!choice) return;
-  const outcome = choice.trim().toLowerCase();
-  if (!["confirmed", "false_alarm", "needs_review"].includes(outcome)) {
-    toast("Please enter one of the three listed outcomes");
-    return;
-  }
-  try {
-    const res = await fetch("/api/verify", {
-      method: "POST", headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({meter_id: meterId, outcome, note: ""})
-    });
-    if (!res.ok) throw new Error("Could not save");
-    toast("Verification saved");
-  } catch {
-    toast("Could not save verification");
-  }
-}
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-}
-let toastTimer;
-function toast(message) {
-  $("toast").textContent = message;
-  $("toast").classList.add("show");
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
-}
-$("refresh").addEventListener("click", loadDashboard);
-$("search").addEventListener("input", e => {
-  const q = e.target.value.toLowerCase();
-  renderCases(allCases.filter(c => [c.meter_id, c.customer, c.area].some(v => v.toLowerCase().includes(q))));
-});
 loadDashboard();
