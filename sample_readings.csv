@@ -1,0 +1,16 @@
+meter_id,customer,area,previous_reading,current_reading,expected_max
+MTR-1001,Aarav Sharma,North Zone,1200,1285,120
+MTR-1002,Diya Patel,South Zone,800,800,90
+MTR-1003,Rehan Khan,East Zone,2100,1970,100
+MTR-1004,Ananya Das,West Zone,450,520,110
+MTR-1005,Ishaan Roy,North Zone,900,1090,130
+MTR-1006,Meera Singh,South Zone,1500,1555,100
+MTR-1007,Kabir Mishra,East Zone,600,690,120
+MTR-1008,Sara Ali,West Zone,1800,1800,95
+MTR-1009,Arjun Nair,North Zone,2300,2370,125
+MTR-1010,Zoya Ahmed,South Zone,300,455,100
+MTR-1011,Dev Gupta,East Zone,950,1005,110
+MTR-1012,Myra Sen,West Zone,1400,1510,130
+MTR-1013,Aditya Rao,North Zone,720,790,100
+MTR-1014,Inaya Bose,South Zone,1100,1180,115
+MTR-1015,Vihaan Jain,East Zone,2000,2195,125
