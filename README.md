@@ -89,10 +89,9 @@ SMARTBILL AI
 
 🚀 Live Demo
 
-Live Application: [Insert your Render website URL]
+Live Application: https://smartbill-ai-fresh.onrender.com/
 
-GitHub Repository: [Insert your GitHub repository URL]
-
+GitHub Repository: https://github.com/mohammedimran6/smartbill_ai_fresh
 🔮 Future Improvements
 
 The project is currently an early-stage working prototype. Planned improvements include:
@@ -126,3 +125,5 @@ Project Status: Version 1.0 – Working Prototype
 Built with: Python, FastAPI, HTML, CSS and JavaScript.
 
 Developed as an ongoing learning and innovation project in AI/ML and software development.
+
+
